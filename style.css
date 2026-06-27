@@ -1,0 +1,411 @@
+
+/* ==========================================================
+   🎛️ BASE / RESET
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0b1220, #050814 60%, #02040a);
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   🎨 VARIÁVEIS
+========================================================== */
+
+:root {
+    --primary: #60a5fa;
+    --accent: #6366f1;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --shadow: 0 10px 30px rgba(0,0,0,0.5);
+    --radius: 16px;
+}
+
+/* ==========================================================
+   🧭 HEADER
+========================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    background: rgba(10, 15, 30, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* ==========================================================
+   🌌 HERO
+========================================================== */
+
+.hero {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* ==========================================================
+   🔘 BOTÃO
+========================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* ==========================================================
+   📦 LAYOUT
+========================================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 90px auto;
+    padding: 0 20px;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 55px; /* 🔥 resolve o problema dos cards colados */
+    margin-top: 60px;
+}
+
+
+/* ==========================================================
+   🧊 CARDS (GLASS TECH)
+========================================================== */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(96,165,250,0.4);
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* ==========================================================
+   👤 PERFIL SECTION
+========================================================== */
+
+.perfil-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    margin-bottom: 50px;
+}
+
+.perfil-section.inverter {
+    flex-direction: row-reverse;
+}
+.perfil-section:last-of-type {
+    margin-bottom: 80px;
+}
+.perfil-circulo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--primary);
+}
+
+.perfil-circulo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.perfil-circulo:hover img {
+    transform: scale(1.1);
+}
+
+.perfil-texto h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.perfil-texto p {
+    color: var(--muted);
+}
+
+/* ==========================================================
+   📌 TOPICOS
+========================================================== */
+
+.topico-lazer {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+}
+
+.topico-lazer.inverter {
+    flex-direction: row-reverse;
+}
+
+.perfil-circulo,
+.imagem-container {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1; /* 🔥 garante círculo perfeito */
+    border: 2px solid var(--primary);
+}
+
+.perfil-circulo img,
+.imagem-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* ==========================================================
+   🧾 FORMULÁRIO
+========================================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+/* ==========================================================
+   💬 CITAÇÃO
+========================================================== */
+
+.citacao {
+    margin-top: 80px;
+    padding: 70px 30px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.citacao h2 {
+    color: white;
+    font-style: italic;
+}
+
+/* ==========================================================
+   📱 RESPONSIVO
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .perfil-section,
+    .topico-lazer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .perfil-circulo {
+        width: 150px;
+        height: 150px;
+    }
+}
+/* ==========================================================
+   📞 PÁGINA DE CONTATO (ESTRUTURA COMPLETA)
+========================================================== */
+
+.contato {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.contato .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* Cards mais premium no contato */
+.contato .card {
+    padding: 35px;
+    min-width: 260px;
+}
+
+/* ---------------- FORMULÁRIO ---------------- */
+
+.contato form {
+    background: var(--card);
+    padding: 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+}
+
+/* Espaçamento entre campos */
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* Inputs maiores e mais confortáveis */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px;
+    font-size: 1rem;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Efeito foco moderno */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(96,165,250,0.25);
+}
+
+/* ---------------- BOTÃO ---------------- */
+
+.contato .btn {
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    font-size: 1rem;
+}
+
+/* ---------------- RESPONSIVO ---------------- */
+
+@media (max-width: 768px) {
+    .contato form {
+        padding: 25px;
+    }
+
+    .contato .cards {
+        gap: 25px;
+    }
+}
